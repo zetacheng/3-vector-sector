@@ -1,0 +1,32 @@
+name: Paper synchronization
+description: Track an authorized paper-source import or accepted paper update.
+title: "[Paper sync] "
+labels: ["paper"]
+body:
+  - type: textarea
+    id: source
+    attributes:
+      label: Source and version
+      description: Identify the authoritative source, version, and provenance.
+    validations:
+      required: true
+  - type: textarea
+    id: authorization
+    attributes:
+      label: Reviewer and PI authorization
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Synchronization scope
+      description: List sections and files to import or update.
+    validations:
+      required: true
+  - type: input
+    id: related_gate
+    attributes:
+      label: Related closed gate
+      description: Enter the gate ID or "Not applicable".
+    validations:
+      required: true
