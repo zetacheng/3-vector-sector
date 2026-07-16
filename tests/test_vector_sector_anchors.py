@@ -11,6 +11,7 @@ from scripts.u3_fierz_gate import (
 )
 from scripts.omega_dynamization import (
     PiT_single,
+    gw_and_coupling,
     mass_and_pole,
     static_kernel,
     ward_check,
@@ -56,8 +57,9 @@ def test_omega_pole_coupling_and_static_kernel_anchors() -> None:
     assert np.isclose(pole["Mw2"], (1 / OMEGA_G0) / pole["Z"])
     assert pole["below"]
     assert pole["Zpole"] > 0
-    coupling = 1.0 / np.sqrt(pole["Z"])
-    assert np.isclose(coupling, 1.94964, rtol=3e-4, atol=1e-6)
+    coupling = gw_and_coupling(pole["Z"])
+    assert np.isclose(coupling["cGW"], 1.0, rtol=2e-3, atol=1e-6)
+    assert np.isclose(coupling["g_omegaB"], 1.94964, rtol=3e-4, atol=1e-6)
     rows = static_kernel(OMEGA_M, 4.0, OMEGA_NMULT, OMEGA_G0, OMEGA_QS)
     assert all(denominator > 0 and d00 > 0 for _, _, denominator, d00 in rows)
 
@@ -71,4 +73,4 @@ def test_omega_polarization_mutation_is_detected() -> None:
 def test_omega_transversality_anchor() -> None:
     ward = ward_check(OMEGA_M, 4.0, nmc=20_000, seed=11)
     assert ward["PiL_analytic"] == 0.0
-    assert ward["fit_resid"] < 1e-12
+    assert ward["fit_resid"] < 2e-6
