@@ -15,7 +15,8 @@ def test_u3_fierz_completeness_and_reconstruction() -> None:
     flavor = build_flavor()
     assert dirac_completeness(basis) < 1e-12
     assert flavor_completeness(flavor) < 1e-12
-    assert full_reconstruction(basis, flavor)[0] < 1e-12
+    _, residual = full_reconstruction(basis, flavor)
+    assert residual < 1e-12
 
 
 def test_c6_static_sign_and_walecka_anchor() -> None:
