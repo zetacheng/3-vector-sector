@@ -79,6 +79,6 @@ def test_claimed_gates_are_registered() -> None:
     for row in claims.splitlines():
         if not row.startswith("| P3-"):
             continue
-        cited.update(item.strip() for item in row.split("|")[4].split(",") if item.strip() != "None")
+        cited.update(item.strip() for item in row.split("|")[5].split(",") if item.strip() != "None")
     headings = set(re.findall(r"^## (P3-[A-Z0-9-]+)", gates, flags=re.MULTILINE))
     assert cited <= headings, f"Dangling gate references: {sorted(cited - headings)}"
