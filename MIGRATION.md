@@ -6,7 +6,11 @@ Imported: scoped Fierz, C6, vector-health/O1/O2/O3, omega-dynamization derivatio
 
 Tests: U(3) completeness/reconstruction, C6/Walecka sign anchors, and a static-sign mutation check. Raw artifacts were copied from Git blobs and remain unedited.
 
-Paper source: not imported. Independent review: pending. PI acceptance: pending.
+Paper source: `paper/paper3_vector_channel_v3_11.tex` imported. Independent review: pending. PI acceptance: pending.
+
+## Cross-repo synchronization
+
+Paper 5 provenance should state that omega artifacts are maintained in `3-vector-sector` and remain SUPPORTED pending destination review and PI acceptance. Paper 5 is not edited here. Quantitative continuum stabilization is owned by `P5-OMEGA-01`; Paper 2 owns the induced-gravity budget use of Paper 3 pole, mass, residue, and coupling. The Fierz convention correction must be reviewed by Papers 2, 4, and 5: the chirally invariant `(psibar psi)^2 + (psibar i g5 psi)^2` pair has nonzero vector and axial Fierz coefficients of magnitude 1/2.
 
 ## Assessment
 

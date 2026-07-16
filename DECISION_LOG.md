@@ -61,3 +61,63 @@ P3-FIERZ-01, P3-C6-01, P3-VEC-O1/O2/O3, P3-OMEGA-01.
 ### Related branch and files
 
 `sync/legacy-vector-sector-migration`; migrated derivations, scripts, tests, and results.
+
+## 2026-07-16 — Assign omega claims by kill-criterion ownership
+
+### Decision
+
+Paper 3 owns omega existence, health, and repulsive-kernel claims; `P5-OMEGA-01` owns quantitative topological stabilization. The omega induced-gravity contribution remains a Paper 3/Paper 2 dependency.
+
+### Reason
+
+A claim's home is the paper that owns its kill criterion.
+
+### Evidence
+
+PI-approved scope decision.
+
+### Consequences
+
+P3-C-006 is supported as an input claim; P3-C-007 remains proposed.
+
+### Supersedes
+
+None.
+
+### Related gate
+
+P3-OMEGA-01; P5-OMEGA-01.
+
+### Related branch and files
+
+`fix/audit-p3-2026-07-16`; `CLAIMS.md`, `MIGRATION.md`.
+
+## 2026-07-16 — Correct the Fierz zero-vector inference
+
+### Decision
+
+Record that the chirally invariant scalar plus `(i gamma5)` pair has nonzero vector and axial Fierz coefficients, `|c_V|=1/2`; the earlier zero used `gamma5` without `i` and was not the chirally invariant operator.
+
+### Reason
+
+The migrated gate and independent reviewer both reproduce the standard Fierz table.
+
+### Evidence
+
+P3-FIERZ-01 and reviewer confirmation.
+
+### Consequences
+
+Supersedes the earlier zero inference and undermines the claim that cross-channel ratios cannot be Fierz-inherited and require a single-coupling economy postulate. Papers 2, 4, and 5 require PI-directed follow-up only.
+
+### Supersedes
+
+Earlier identically-zero V/A Fierz entry.
+
+### Related gate
+
+P3-FIERZ-01.
+
+### Related branch and files
+
+`fix/audit-p3-2026-07-16`; `MIGRATION.md`, Paper 3 v3.11 source.
