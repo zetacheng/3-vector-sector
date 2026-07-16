@@ -8,7 +8,7 @@ Euclidean gammas from fierz_verify: directions 0..3 -> g[1..4];
 propagator S(q) = (-i q.gamma + m)/(q^2+m^2).
 """
 import numpy as np
-from fierz_verify import g, g5
+from scripts.fierz_verify import g, g5
 
 # ---- gate: the c6 Walecka sign-assert must pass before any new sign -----------
 from scripts.c6_gate import walecka_regression as _wal
