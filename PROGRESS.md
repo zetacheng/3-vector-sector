@@ -10,23 +10,23 @@ Unknown until imported.
 
 ## Current scientific status
 
-Historical content not yet imported.
+Historical vector-sector record migrated; independent destination review pending.
 
 ## Verified results
 
-None entered during infrastructure initialization.
+- Reproducibly supported, pending independent destination review: U(3) Fierz `G_omega=-G/N`; healthy ordinary vector polarization; dynamical omega health gates; positive static omega repulsion.
 
 ## Failed or retired routes
 
-None entered during infrastructure initialization.
+- Positive-`G_V` four-fermion stabilization route; claim that RPA flips attraction into repulsion; conflation of omega with the Paper 5 Berry connection.
 
 ## Active work
 
-Repository migration and historical audit.
+Independent destination review of migrated vector-sector gates.
 
 ## Blocked items
 
-Historical paper, derivations, branches and result records must be imported.
+Quantitative operating point, Newton-coupling relation, and cross-paper interfaces remain open.
 
 ## Next administrative action
 
