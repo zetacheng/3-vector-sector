@@ -1,6 +1,7 @@
-import numpy as np
 import csv
 from pathlib import Path
+
+import numpy as np
 import sympy as sp
 
 from scripts.c6_gate import GV, cGW, paper3_C6, walecka_regression
@@ -87,7 +88,10 @@ def test_omega_regeneration_matches_archive_with_portable_tolerances(tmp_path) -
     raw = ROOT / "results" / "omega-dynamization" / "raw"
     qmc_columns = {"Z_qmc", "c0_artifact"}
     for name in ("omega_dyn_Zomega.csv", "omega_dyn_D00.csv", "omega_dyn_energy.csv"):
-        with (raw / name).open(newline="") as archived, (tmp_path / name).open(newline="") as regenerated:
+        with (
+            (raw / name).open(newline="") as archived,
+            (tmp_path / name).open(newline="") as regenerated,
+        ):
             old_rows = list(csv.DictReader(archived))
             new_rows = list(csv.DictReader(regenerated))
         assert len(old_rows) == len(new_rows)
