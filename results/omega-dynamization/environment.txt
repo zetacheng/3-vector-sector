@@ -1,1 +1,3 @@
-Migrated historical artifact; original operating point is recorded in the source output.
+Archive byte-identical environment: Linux, Python 3.12.3, NumPy 2.4.4 (reviewer run; LF-normalized CSVs).
+Local migration environment: Windows, Python 3.12.13, NumPy 2.5.1. Its QMC reduction differed by approximately 1e-14 in final digits.
+Byte identity is therefore environment-scoped. The portable archive verification uses numerical tolerances: 1e-12 relative for analytic/quadrature columns and 1e-6 relative for QMC columns.

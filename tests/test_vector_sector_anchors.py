@@ -1,4 +1,6 @@
 import numpy as np
+import csv
+from pathlib import Path
 import sympy as sp
 
 from scripts.c6_gate import GV, cGW, paper3_C6, walecka_regression
@@ -21,6 +23,7 @@ OMEGA_M = 0.30
 OMEGA_NMULT = 6
 OMEGA_G0 = 20.0
 OMEGA_QS = np.array([1e-3, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.45, 0.60])
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_u3_fierz_completeness_and_reconstruction() -> None:
@@ -73,3 +76,27 @@ def test_omega_transversality_anchor() -> None:
     ward = ward_check(OMEGA_M, 4.0, nmc=20_000, seed=11)
     assert ward["PiL_analytic"] == 0.0
     assert ward["fit_resid"] < 2e-6
+
+
+def test_omega_regeneration_matches_archive_with_portable_tolerances(tmp_path) -> None:
+    """Analytic/quadrature columns use rtol=1e-12; QMC uses 1e-6 because
+    floating-point reduction order varies by platform, far below its sampling error."""
+    from scripts.omega_dynamization import main
+
+    main(str(tmp_path))
+    raw = ROOT / "results" / "omega-dynamization" / "raw"
+    qmc_columns = {"Z_qmc", "c0_artifact"}
+    for name in ("omega_dyn_Zomega.csv", "omega_dyn_D00.csv", "omega_dyn_energy.csv"):
+        with (raw / name).open(newline="") as archived, (tmp_path / name).open(newline="") as regenerated:
+            old_rows = list(csv.DictReader(archived))
+            new_rows = list(csv.DictReader(regenerated))
+        assert len(old_rows) == len(new_rows)
+        for old, new in zip(old_rows, new_rows):
+            for column, old_value in old.items():
+                tolerance = 1e-6 if column in qmc_columns else 1e-12
+                assert np.isclose(float(new[column]), float(old_value), rtol=tolerance, atol=0)
+
+
+def test_omega_regeneration_tolerance_rejects_one_percent_mutation() -> None:
+    baseline = OMEGA_NMULT * PiT_single(0.0, OMEGA_M, 4.0)
+    assert not np.isclose(baseline * 1.01, baseline, rtol=1e-12, atol=0)
