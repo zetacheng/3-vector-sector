@@ -1,14 +1,7 @@
-import sympy as sp
 import numpy as np
+import sympy as sp
 
 from scripts.c6_gate import GV, cGW, paper3_C6, walecka_regression
-from scripts.u3_fierz_gate import (
-    build_dirac_basis,
-    build_flavor,
-    dirac_completeness,
-    flavor_completeness,
-    full_reconstruction,
-)
 from scripts.omega_dynamization import (
     PiT_single,
     gw_and_coupling,
@@ -16,7 +9,13 @@ from scripts.omega_dynamization import (
     static_kernel,
     ward_check,
 )
-
+from scripts.u3_fierz_gate import (
+    build_dirac_basis,
+    build_flavor,
+    dirac_completeness,
+    flavor_completeness,
+    full_reconstruction,
+)
 
 OMEGA_M = 0.30
 OMEGA_NMULT = 6
