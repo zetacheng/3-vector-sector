@@ -1,0 +1,1061 @@
+% ===================================================================
+% Paper 3, v3.11 (2026-07)
+% v3.11: the model's OWN vector content added (Sec. omega).
+%   (i) U(3) Fierz projection: G_omega = -G/N, REPULSIVE isoscalar
+%       vector channel exists in-model. Supersedes the earlier
+%       "minimal pair Fierzes to zero V/A" entry, which used
+%       gamma5 without the i and Fierzed a non-chirally-invariant
+%       operator; the chirally covariant pair gives |c_V| = 1/2.
+%   (ii) O1/O2: the ATTRACTIVE four-fermion vector route supplies no
+%       repulsive static kernel at any q (RPA enhances, never flips)
+%       -- conclusively dead for stabilization, independently of the
+%       v3.9 pole verdict.
+%   (iii) O3 + HS dynamization: the repulsive channel's auxiliary is a
+%       healthy massive vector: Z_omega>0, M_omega^2>0, g_omegaB!=0,
+%       D_00>0 (all coupling-independent); below-threshold narrow pole
+%       for g0 > 10.58 (representative g0=20).
+%   Status: the omega is a Proca-type species, hence a CANDIDATE for
+%   this paper's positive beta_V contribution -- PROPOSED, not solved:
+%   the model's actual g0 = G/N is not shown to exceed the threshold,
+%   and the budget insertion is uncomputed. Continuum stabilization of
+%   a topological object is NOT claimed here (Paper 5, P5-OMEGA-01).
+% Repo: github.com/zetacheng/3-vector-sector (gates P3-FIERZ-01,
+%   P3-C6-01, P3-VEC-O1/O2/O3, P3-OMEGA-01).
+% Companions: Paper 1 v12, Paper 2 v2.14, Paper 4 v6.3, Paper 5 v0.22.
+%
+% Paper 3, v3.10 (2026-07)
+% Old title: "Dark Energy from a Pseudo-Hermitian Vacuum" (v2.x, retired)
+% Focus: the vector channel as the route to a positive induced
+% Newton constant. Dark energy recast as outlook.
+% v3.7: pole test kills the dial-based (Scenario A) light vector;
+% v3.9: binding window measured < 0.5% of G_c^V.
+% v3.10: abstract/introduction/conclusion synced to the pole-level
+% verdict -- conditional sign mechanism, not a derived natural
+% solution; version labels synced; bib version numbers dropped.
+% Companion to: Paper 1 (Yukawa/SPARC, v10), Paper 2 (emergent GR,
+% v2.13), Paper 4 (dark energy, v5.5), Paper 5 (working note, v0.18).
+% ===================================================================
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,graphicx,booktabs,geometry,xcolor}
+\geometry{margin=1in}
+\newcommand{\beq}{\begin{equation}}
+\newcommand{\eeq}{\end{equation}}
+\newcommand{\Mpl}{M_{\mathrm{Pl}}}
+\newcommand{\betaB}{\beta_B}
+\newcommand{\betaF}{\beta_F}
+\newcommand{\betaV}{\beta_V}
+
+\title{The Vector Channel of a Lattice Fermion Condensate:\\
+A Massive Composite Vector and the Sign of the\\
+Induced Newton Constant}
+\author{Z.~Cheng}
+\date{July 2026 --- v3.11 (draft)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the lattice fermion condensate framework, the scheme-independent
+(mass-logarithmic) part of the induced gravitational action receives
+\emph{negative} contributions from all minimally coupled scalars and
+fermions, and the induced non-minimal coupling of the condensate
+scalar fails the survival condition $\xi_{\mathrm{eff}} > 1/6$ in
+the clean regime [companion paper, Findings~3--4].
+Here we develop the remaining in-model route: the vector
+Hubbard--Stratonovich channel.
+The contact term of the auxiliary field makes the composite vector
+a \emph{Proca-type massive vector}, not a gauge field.
+Using the constrained determinant
+$Z_{s=1,m} = \det^{-1/2}(\Delta^{(1)}+m^2)\,
+\det^{+1/2}(\Delta^{(0)}+m^2)$, we show that the universal
+mass-logarithmic coefficient of a Proca field is
+\beq
+\betaV \;=\; -\,3\,\betaB \;=\; -\,\frac{1}{128\pi^2},
+\nonumber
+\eeq
+\emph{opposite in sign} and three times the magnitude of a real
+minimal scalar: the massive composite vector is the first species
+in the framework that contributes \emph{positively} to
+$\Mpl^2$ at the scheme-independent level.
+The species bookkeeping is anchored by the lattice-validated
+fermion-to-scalar ratio $\betaF/\betaB = 2$ and is consistent with
+the known species sum for induced gravity, in which massless gauge
+fields enter with weight $-4$.
+If the composite vector mass lies in the window
+$m_f \ll m_V \ll \Lambda$, the induced Newton constant is
+vector-dominated and positive,
+$\Mpl^2 \simeq n_V\, m_V^2 L_V / 32\pi^2$:
+the Planck mass is set by the vector composite scale, with a mild
+hierarchy $\Lambda \sim \mathcal{O}(10)\,\Mpl$.
+A first lattice computation of the Proca loop with the machinery
+of the companion paper confirms the sign reversal decisively and
+yields $\betaV/\betaB = -3.2(5)$ on a light-mass window, consistent
+with the analytic $-3$; a precision test is limited by
+longitudinal-sector lattice artifacts and is ongoing.
+A pole-level audit shows, however, that the dial-based light-vector
+scenario is not natural: at the invariant-universal coupling the
+subcritical vector channel has no below-threshold bound state, and
+a genuine light composite vector requires sub-percent proximity to
+$G_c^V$ (measured binding window $< 0.5\%$).
+The positive-$\betaV$ route thus survives as a \emph{conditional
+sign mechanism}, pending either fine tuning or
+Bethe--Salpeter-level dynamics; otherwise the minimal
+induced-gravity budget remains negative and the gravitational
+scale reverts to a defining input.
+We then ask what vector content the model's interaction actually
+contains.  Fierzing the $U(3)$ bracket onto the flavor-singlet
+vector operator gives $G_\omega = -G/N$: the channel is
+\emph{repulsive}, not attractive (an earlier report that the
+chiral pair Fierzes to zero vector coupling is withdrawn---it
+Fierzed $\gamma_5$ in place of the hermitian $i\gamma_5$, and the
+$(i)^2$ turns a cancellation into an addition).  Its
+Hubbard--Stratonovich auxiliary is dynamized by the fermion loop
+into a healthy massive vector: $Z_\omega = +0.26 > 0$,
+$M_\omega^2 = +0.19 > 0$, $g_{\omega B} = +1.95 \neq 0$
+(anomaly-fixed, $c_{\rm GW} = 1$), and a positive-definite static
+kernel $D_{00}(0,q) > 0$---all four coupling-independent---with a
+narrow below-threshold pole for $g_0 > 10.6$.
+Being Proca-type, this $\omega$ carries the same
+$\betaV = -3\betaB$ and is therefore a \emph{candidate}, untuned,
+for the positive contribution the budget requires.  We do not claim
+it as a solution: the model's actual $g_0 = G/N$ is not shown to
+place the pole below threshold, the budget insertion is uncomputed,
+and continuum stabilization of a topological object is a separate
+gate owned by the companion working note.  The surviving statement
+is that the framework supplies a healthy repulsive vector as an
+input, and that the naturalness question has moved from ``does a
+vector state exist at all'' to ``does the model's own coupling put
+this one where the budget needs it.''
+The dark-energy interpretation of the vector condensate from
+earlier versions of this manuscript is retired together with the
+imaginary-vacuum analysis and is recast as an outlook.
+\end{abstract}
+
+% ===================================================================
+\section{Introduction}
+\label{sec:intro}
+% ===================================================================
+
+The companion paper on the gravitational sector of the lattice
+fermion condensate framework \cite{Cheng:2026grav} established four
+results at leading order in $1/N$:
+(i) all composite channels share a common light cone to dimension
+four, protected by hypercubic symmetry;
+(ii) the quadratically divergent part of the induced Newton
+constant is a counterterm convention, exhibited on the lattice as
+an exact degeneracy between covariant and non-covariant local
+structures;
+(iii) the scheme-independent content is logarithmic in the
+constituent masses, with universal coefficients measured on the
+lattice and benchmarked against the continuum at the $5\%$ level;
+and (iv) for the minimal field content---$N$ fermions and the
+condensate scalar---the universal logarithmic contribution to
+$\Mpl^2$ is \emph{negative}, and the induced non-minimal coupling
+$\xi_{\mathrm{ind}} = \tfrac16(3 - L)$ runs away from the survival
+region $\xi > 1/6$ precisely in the regime $L \equiv
+\ln(\Lambda^2/m^2) \gg 1$ where the analysis is clean.
+
+The minimal model therefore cannot self-generate a positive,
+scheme-independent induced Newton constant.
+Three routes remain: non-minimal microscopic operators (a model
+extension), $\Mpl^2$ as a defining input (the conservative
+fallback), or additional field content already present in the
+framework.
+This paper develops the third route.
+
+The vector channel developed here requires an honest statement of
+origin.  An earlier version of this manuscript attributed it to
+Fierz rearrangement of the scalar-channel interaction; the
+completed Fierz analysis (machine-verified, recorded in the
+companion paper) shows this is not available: the minimal chiral
+scalar--pseudoscalar interaction generates \emph{exactly zero}
+vector-channel coupling by Fierz exchange, at leading and
+subleading order in $1/N$.
+The vector-channel coupling $G_V$ is therefore an independent
+element of the microscopic theory, with two candidate origins: a
+non-minimal four-fermion operator
+$\tfrac{G_V}{2}(\bar\psi\gamma^\mu\psi)^2$ postulated at the
+lattice scale, or an \emph{induced} coupling generated by the
+condensate itself---once chiral symmetry breaks, $\sigma$ and
+$\pi$ exchange no longer cancel in the vector channel (their Fierz
+weights are equal and opposite, $\pm 1/4$, and the cancellation is
+exact only at $m_\sigma = m_\pi$), leaving a net attraction of
+definite positive sign.  The magnitude has now been computed at
+the one-boson-exchange matched-coupling level (continuum scheme,
+chiral limit, exact one-loop composite propagators): the induced
+coupling reaches only $R = G_V^{\rm ind}N/G_c^V \simeq
+0.09$--$0.17$ of the vector criticality across masses and
+kernel-averaging schemes, a factor $\sim 6$ short of the
+near-critical window for any physical $N \geq 1$.
+The induced route therefore survives as a sign statement but not
+as the origin of a light composite vector.
+On either origin, the composite vector is a genuine dynamical
+possibility of the framework rather than a consequence of it, and
+this paper develops its gravitational role with $G_V$ as a
+parameter.
+Its Hubbard--Stratonovich (HS) auxiliary field acquires a kinetic
+term from the fermion loop and becomes a composite vector boson.
+The central observation of this paper is structural: the HS
+\emph{contact term} endows the composite vector with a tree-level
+mass, so the composite is a \emph{Proca-type massive vector}, not a
+gauge boson---and a Proca field contributes to the universal
+mass-logarithmic part of the induced gravitational action with the
+\emph{opposite sign} relative to scalars and fermions, with three
+times the weight of a real scalar.
+The vector channel is thus the framework's first species with a
+positive contribution to $\Mpl^2$, and---if its mass sits below the
+cutoff---potentially the dominant one.
+A subsequent pole-level audit refines this conclusion.
+At the natural invariant-universal coupling, the subcritical vector
+channel does not support a below-threshold bound state, while a
+genuine light composite vector requires sub-percent proximity to
+the vector criticality.
+The positive-$\betaV$ contribution therefore remains a viable sign
+mechanism, but not yet a derived natural solution: it requires
+either fine tuning near $G_c^V$ or additional
+Bethe--Salpeter-level dynamics.
+In the absence of such a mechanism, the minimal fermion--scalar
+budget retains the negative induced-$\Mpl^2$ sign and the
+construction must fall back to a defining-input interpretation of
+the gravitational scale (Section~\ref{sec:budget}).
+
+Section~\ref{sec:channel} constructs the vector channel and its
+Proca structure.
+Section~\ref{sec:proca} derives the universal coefficient
+$\betaV = -3\betaB$ and anchors the bookkeeping against
+lattice-validated and literature results.
+Section~\ref{sec:budget} assembles the induced Newton constant
+budget and the positivity condition.
+Section~\ref{sec:de} records the status of the dark-energy
+interpretation carried by earlier versions of this manuscript.
+Section~\ref{sec:verify} states the verification programme,
+centered on a falsifiable lattice target.
+
+% ===================================================================
+\section{The vector channel and its Proca structure}
+\label{sec:channel}
+% ===================================================================
+
+\subsection{Hubbard--Stratonovich vector channel}
+
+The four-fermion interaction of the lattice theory contains the
+vector-channel term $\tfrac{G_V}{2}(\bar\psi\gamma^\mu\psi)^2$,
+linearized by an auxiliary vector field $A_\mu$:
+\beq
+\mathcal{L}_{\mathrm{HS}}^{(V)}
+= A_\mu\,\bar\psi\gamma^\mu\psi - \frac{A_\mu A^\mu}{2G_V}.
+\label{eq:HSV}
+\eeq
+Integrating out the fermions generates the quadratic effective
+action
+\beq
+\Gamma^{(2)}[A] = \frac{1}{2}\,A_\mu(-q)\,
+\Bigl[\,\frac{\delta^{\mu\nu}}{G_V} - \Pi_V^{\mu\nu}(q)\Bigr]\,
+A_\nu(q),
+\label{eq:GammaA}
+\eeq
+where $\Pi_V^{\mu\nu}$ is the fermion current--current correlator.
+Because the vector current $\bar\psi\gamma^\mu\psi$ is conserved,
+$\Pi_V^{\mu\nu}$ is transverse,
+$q_\mu \Pi_V^{\mu\nu} = 0$; the induced kinetic term lives entirely
+in the transverse sector, while the contact term
+$\delta^{\mu\nu}/G_V$ is not transverse.
+
+\subsection{The composite is a Proca field}
+
+The physical content of Eq.~\eqref{eq:GammaA} is a massive vector:
+writing $\Pi_V^{\mu\nu}(q) = (q^2\delta^{\mu\nu} - q^\mu q^\nu)\,
+\Pi_V(q^2)$, the transverse propagator has a pole at
+\beq
+m_V^2 \;=\; \frac{1}{G_V\,Z_V} - \frac{\Pi_V(0)}{Z_V}\,
+\Big|_{\mathrm{pole}},
+\qquad Z_V = \text{(induced wavefunction normalization)}.
+\label{eq:mV}
+\eeq
+Both quantities in Eq.~\eqref{eq:mV} are now measured on the
+lattice (Wilson $r=1$; analytic continuation $q_0 \to iE$ of the
+volume-converged bubble, $n$ up to $160$): at $m_f a = 0.05$,
+$\Pi_V(0) = 0.2836$ and $Z_V = +0.058$, so that
+\beq
+m_V^2 a^2 = \frac{1/G_V - 0.2836}{0.058}\,,
+\label{eq:massdial}
+\eeq
+with $Z_V > 0$ confirming the healthy sign of the induced Proca
+kinetic term.
+The composite vector's emergent light cone has also been measured
+under a uniform temporal deformation of the substrate: its
+response tracks the pseudoscalar composite's at the few-percent
+level at accessible masses, with the volume-converged
+vector--pseudoscalar cone split falling logarithmically,
+$\sigma_{PV} \simeq 0.06/\ln(1/(m_f a))$
+(a volume audit retracted an earlier faster-than-logarithmic
+reading).
+This matters structurally in both directions: the gravitational
+budget of Section~\ref{sec:budget} presupposes that the
+composite vector and the condensate modes inhabit a single
+emergent geometry, and the measured composite-sector cone
+proximity supports that presupposition at accessible masses;
+but the merely logarithmic decay of the residual split feeds the
+programme-level Lorentz-invariance tension documented in the
+companion working note, whose resolution (or not) at the
+interacting level applies to this paper's vector as much as to
+every other composite.
+The longitudinal component, receiving no induced kinetic
+term, remains auxiliary.
+After canonical normalization the low-energy effective theory of
+the composite is
+\beq
+\mathcal{L}_{\mathrm{eff}}^{(V)}
+= \frac{1}{4}F_{\mu\nu}F^{\mu\nu}
++ \frac{m_V^2}{2}\,A_\mu A^\mu + \cdots
+\qquad\text{(Euclidean)},
+\label{eq:Proca}
+\eeq
+a \emph{Proca theory}: three propagating degrees of freedom, no
+gauge invariance (the contact term breaks it explicitly), with
+current conservation protecting the transversality of the induced
+sector.
+The distinction between Proca and gauge field is not pedantic; it
+changes the gravitational weight of the species
+(Section~\ref{sec:proca}).
+
+Near-criticality of the vector coupling,
+$1/G_V \to \Pi_V(0)$, places $m_V$ parametrically below the
+cutoff, in direct analogy with the scalar-channel gap equation
+placing $m_f \ll \Lambda$ near $G_c$.
+Whether the microscopic theory dynamically realizes
+$m_V \ll \Lambda$ is a model-dependent question addressed in
+Section~\ref{sec:verify}; in this paper $m_V$ is treated as a
+parameter.
+
+% ===================================================================
+\section{The universal coefficient of a Proca field}
+\label{sec:universal}
+\label{sec:proca}
+% ===================================================================
+
+\subsection{Determinant structure}
+
+The one-loop partition function of a massive vector in a background
+geometry is the constrained determinant
+\cite{Solodukhin:2015hma,Gorbar:2003yt}
+\beq
+Z_{s=1,m} \;=\;
+{\det}^{-1/2}\!\bigl(\Delta^{(1)} + m_V^2\bigr)\,
+{\det}^{+1/2}\!\bigl(\Delta^{(0)} + m_V^2\bigr),
+\label{eq:ZProca}
+\eeq
+where $\Delta^{(1)}_{\mu\nu} = -\nabla^2\delta_{\mu\nu} +
+R_{\mu\nu}$ acts on the four-component vector and
+$\Delta^{(0)} = -\nabla^2$ on a single compensating scalar of the
+\emph{same mass}.
+This is the massive-vector analogue of the Faddeev--Popov
+structure: a massless gauge field requires \emph{two} scalar
+ghosts, a Proca field exactly \emph{one} compensating scalar
+\cite{Gorbar:2003yt}.
+
+\subsection{Heat-kernel arithmetic}
+
+For an operator $\Delta = -\nabla^2 - E$, the linear-in-curvature
+Seeley--DeWitt coefficient is
+$a_1 = \mathrm{tr}\,(\tfrac{R}{6}\mathbf{1} + E)$.
+Hence
+\beq
+a_1\bigl(\Delta^{(1)}\bigr) = 4\cdot\frac{R}{6} - R
+= -\frac{R}{3},
+\qquad
+a_1\bigl(\Delta^{(0)}\bigr) = +\frac{R}{6},
+\eeq
+and the Proca combination of Eq.~\eqref{eq:ZProca} carries
+\beq
+a_1^{\mathrm{Proca}}
+= a_1\bigl(\Delta^{(1)}\bigr) - a_1\bigl(\Delta^{(0)}\bigr)
+= -\frac{R}{3} - \frac{R}{6} = -\frac{R}{2}.
+\label{eq:a1Proca}
+\eeq
+
+The mass-logarithmic contribution of a species to the induced
+Einstein--Hilbert coefficient is proportional to
+$(\text{loop sign})\times a_1$, with loop sign $+\tfrac12$ for
+bosons ($+\tfrac12\mathrm{Tr}\ln$) and $-\tfrac12$ for the Dirac
+operator squared.
+In units of the real minimal scalar this gives the species table
+\beq
+\begin{array}{lccc}
+\toprule
+\text{species} & \text{loop sign}\times a_1 &
+\text{weight (scalar} = 1) & \beta_s \\
+\midrule
+\text{real minimal scalar} & -\tfrac12\cdot\tfrac{R}{6} & +1
+& \betaB = \tfrac{1}{384\pi^2} \\[2pt]
+\text{Dirac fermion} & +\tfrac12\cdot(-\tfrac{R}{3}) & +2
+& \betaF = \tfrac{1}{192\pi^2} \\[2pt]
+\text{massless gauge field} & -\tfrac12\cdot(-\tfrac{2R}{3}) & -4
+& \text{(no } m^2\log\text{)} \\[2pt]
+\textbf{Proca vector} & -\tfrac12\cdot(-\tfrac{R}{2}) &
+\mathbf{-3} & \betaV = -\tfrac{3}{384\pi^2} \\
+\bottomrule
+\end{array}
+\label{eq:table}
+\eeq
+
+Three independent anchors fix the bookkeeping:
+(i) the fermion-to-scalar ratio $+2$ was \emph{measured on the
+lattice} in the companion paper, where the scalar coefficient was
+extracted at $\betaB = +2.50(13)\times10^{-4}$ against the
+prediction $1/384\pi^2 = 2.64\times10^{-4}$ \cite{Cheng:2026grav};
+(ii) the $-4$ for a massless gauge field reproduces the known
+induced-gravity species sum
+$\mathcal{L}_1 \propto (N_0 + N_{1/2} - 4N_1)R$
+\cite{Broda:2008ha};
+(iii) the Proca weight $-3$ follows from the same arithmetic with
+one compensating scalar instead of two ghosts, consistent with the
+explicit massive-vector effective action of
+Ref.~\cite{Gorbar:2003yt}.
+
+\subsection{Result and its meaning}
+
+\beq
+\boxed{\;\betaV = -\,3\,\betaB = -\,\frac{1}{128\pi^2}\;}
+\label{eq:betaV}
+\eeq
+In the conventions of the companion paper (anchored by the photon
+sector: healthy kinetic term positive), scalars and fermions
+contribute \emph{negatively} to $\Mpl^2$ through the universal
+logarithm; the Proca composite contributes \emph{positively}, with
+three times the per-field weight of a scalar.
+Physically, the sign flip originates in the curvature coupling of
+the spin-1 fluctuation ($R_{\mu\nu}$ in $\Delta^{(1)}$, entering
+$E = -\mathrm{Ric}$), which overwhelms the conformal-weight term:
+the dial that controls the sign is spin structure, not statistics
+and not any property of the constituents' charges.
+
+\textbf{Status.}
+Equation~\eqref{eq:betaV} is an analytic continuum result,
+literature-supported and anchored at the validated $2{:}1$ point of
+the table.
+A first lattice computation (companion paper, Finding 5) confirms
+the sign reversal decisively---the vector kinetic coefficient
+increases with mass where scalar and fermion coefficients
+decrease---and yields $\beta_V = -7.2\times10^{-4}$,
+$\beta_V/\beta_B = -3.2(5)$ on a homogeneous light-mass window,
+against the prediction $-7.9\times10^{-4}$ and $-3$.
+The remaining gap to a precision confirmation is set by
+longitudinal-sector lattice artifacts ($1/m^2$-enhanced
+$m^4\ln m^2$ terms from the exactly flat longitudinal band);
+Section~\ref{sec:verify} defines the completion of that test.
+
+% ===================================================================
+\section{The induced Newton constant budget}
+\label{sec:budget}
+
+\subsection*{The budget in the overlap frame: a parameter-free
+scenario}
+
+The migration of the programme to the Ginsparg--Wilson (overlap)
+discretization---required independently by the dark-energy
+sector---rewrites this paper's landscape, in three machine-verified
+steps.
+First, the chirally improved channel bubbles give a clean
+criticality map: the condensate pair unifies at
+$G_c^{S/P} = 1/0.130 = 7.69$ (gap and bubble definitions coincide
+by the exact lattice chiral Ward identity), the vector and axial
+channels are exactly degenerate at
+$G_c^{V/A} = 1/0.065 = 15.4$, and the tensor bubble vanishes in
+the chiral limit; the Wilson-frame criticality cascade that
+excluded equal channel couplings does not survive in this frame.
+Second, the requirement that the classical $U(1)_A$ be exact
+(the dark-energy axion's existence condition) selects, among
+equal-coupling extensions, the \emph{invariant-universal}
+interaction $\{\,(\bar\psi\psi)^2 + (\bar\psi i\gamma_5\psi)^2,\;
+(\bar\psi\gamma_\mu\psi)^2,\; (\bar\psi i\gamma_\mu\gamma_5\psi)^2\,\}$
+at a single $G$ (the full Fierz-complete sum is machine-verifiably
+\emph{not} $U(1)_A$-invariant and is excluded by the axion
+requirement; the tensor channel admits no single-coefficient
+invariant form and is omitted, at no cost since its bubble
+vanishes).  The exact pairing decomposition of this interaction
+contains only \emph{repulsive} axial diquarks (coefficient
+$-1/2$): the vacuum is sign-protected against pairing condensation
+at any coupling and any $N$, matching the protection of the
+minimal chiral pair.
+Third, and decisively: in this model the vector coupling is no
+longer a parameter---$G_V = G_A = G$---and at the condensate
+operating point $G = 7.69 < G_c^{V/A} = 15.4$ the vector sector is
+safely subcritical with a \emph{predicted} mass,
+$m_V a = m_A a \simeq 1.2$ (EFT dial with measured
+$\Pi_V(0) = 0.065$, $Z_V \simeq 0.045$; pole confirmation
+pending), giving $L_V = \ln(\Lambda^2/m_V^2) \simeq 1.9$ and,
+through Eq.~\eqref{eq:budget} in the chiral limit,
+\begin{equation}
+\Mpl^2 > 0, \qquad
+\Lambda/\Mpl \simeq 33\ (n_V{=}1)\ \text{to}\ 24\ (n_V{=}2),
+\end{equation}
+with \emph{no tuning anywhere in the vector sector}.  The
+few-percent proximity tuning of the Wilson-frame scenario, and the
+unresolved origin of $G_V$, both dissolve: $G_V$ is fixed by the
+economy of a single coupling within the $U(1)_A$-invariant set.
+Caveats, stated plainly: the mass $m_V a \simeq 1.2$ extrapolates
+the small-$q^2$ dial far beyond its domain (the vector-pole
+extraction is the outstanding computation); $L_V \simeq 1.9$ is an
+$\mathcal{O}(1)$ logarithm, so the scheme-independent separation
+argument degrades and $\Lambda/\Mpl$ carries $\mathcal{O}(1)$
+uncertainty; the axial's budget coefficient is uncomputed
+($n_V \in [1,2]$ quoted as a band); equal coupling within the
+invariant set is an economy postulate, not a symmetry consequence;
+and the flavor-$U(2)$ completion of this model awaits its own
+gauntlet pass.
+\textbf{Pole test (v3.7): the dial is not confirmed---the
+scenario as stated is dead.}  In the heavy-mass validation window
+($m_{\rm dyn} = 0.5$, $0.8$, where the two-fermion threshold
+exceeds or reaches the dial value), the transverse vector bubble
+$T_V(iE)$ rises only marginally before turning over and never
+approaches $1/G = 0.119$: at $G = G_\chi = 0.5\,G_c^V$ the vector
+channel supports \emph{no bound state at all}.  The dial value
+$m_V a \simeq 1.2$ is a screening scale, not a particle mass; with
+no vector state, $n_V = 0$ and the budget reverts to the negative
+induced $\Mpl^2$ of the companion paper's minimal sector.  A
+channel binds only near its own criticality, and the pole test
+quantifies how near: below the two-fermion threshold the bubble
+rises only by $\mathcal{O}(Z_V (2m_f)^2)$, so a \emph{genuine}
+below-threshold vector pole requires $G_V$ within
+$\mathcal{O}(m_f^2)$ of $G_c^V$---and a direct scan at
+$m_{\rm dyn} = 0.5$ measures the window to be narrower still,
+below $0.5\%$ of $G_c^V$ (a pole appears between $0.995$ and
+$0.999\,G_c^V$; the bubble's turnover below threshold eats part
+of the naive $\mathcal{O}(Z_V(2m_f)^2)$ estimate, and the pole
+found sits anomalously deep at $0.96\times$ threshold, suggesting
+a falling-branch crossing whose residue classification is left
+open).  This is far finer than the $\sim 10\%$ dial-level
+proximity quoted above, which instead places an above-threshold
+resonance embedded in the two-fermion continuum.  This sharpens, rather than merely accompanies, the
+standing open item on composite curvature couplings: the budget's
+treatment of the vector as a fundamental Proca field presupposes
+a narrow state, and whether a near-critical resonance contributes
+to the induced Newton constant as $m_V^2 L_V$ is now a premise to
+be established, not a refinement.  The invariant-universal
+model therefore retains its structural virtues (exact $U(1)_A$,
+sign-protected pairing) but does \emph{not} furnish a
+parameter-free vector sector; the origin of a near-critical $G_V$
+remains open, with the interacting (Bethe--Salpeter--level) kernel
+the sole uncomputed route.  This paragraph supersedes the
+scenario framing above; the sections below stand as the
+Wilson-frame analysis.
+
+% ===================================================================
+
+\subsection{Budget formula}
+
+Collecting the scheme-independent logarithmic contributions of all
+species, with $L_s \equiv \ln(\Lambda^2/m_s^2)$,
+\beq
+\Mpl^2\big|_{\log}
+= -\,4\sum_s \beta_s\, m_s^2 L_s
+= 4\betaB\Bigl[\,3\,n_V\, m_V^2 L_V
+- 2N\, m_f^2 L_f - \textstyle\sum_{\phi} m_\phi^2 L_\phi\Bigr],
+\label{eq:budget}
+\eeq
+where $n_V$ counts Proca channels (vector and axial-vector; flavor
+multiplicity if the Fierz structure provides it), $N$ the fermion
+species, and the scalar sum runs over the radial mode (mass near
+$\Lambda$, hence $L \simeq 0$ and negligible) and the angular
+pseudo-Goldstone (ultralight, $m^2 \simeq 0$, negligible).
+
+\subsection{Positivity condition and the vector window}
+
+Equation~\eqref{eq:budget} is positive iff
+\beq
+3\,n_V\, m_V^2 L_V \;>\; 2N\, m_f^2 L_f
++ m_\sigma^2 L_\sigma + \cdots ,
+\label{eq:positivity}
+\eeq
+In the window
+\beq
+m_f \;\ll\; m_V \;\ll\; \Lambda,
+\label{eq:window}
+\eeq
+condition~\eqref{eq:positivity} holds comfortably even for sizable
+$N$.  (v3.8: the scalar term is written explicitly because the
+overlap computation shows the radial mode is a genuine
+near-threshold bound state, $m_\sigma \simeq 1.7\,m_{\rm dyn}$,
+not a cutoff mode; it is subleading only under the condition
+$m_{\rm dyn} \ll m_V$, now stated rather than assumed.)
+In that regime the budget is vector-dominated:
+\beq
+\Mpl^2 \;\simeq\; 12\,n_V\,\betaB\, m_V^2 L_V
+= \frac{n_V\, m_V^2 L_V}{32\pi^2}.
+\label{eq:MplV}
+\eeq
+\emph{The Planck mass is set by the vector composite scale.}
+
+\subsection{Magnitude and hierarchy}
+
+Equation~\eqref{eq:MplV} implies
+$\Mpl/m_V = \sqrt{n_V L_V}/(4\pi\sqrt{2})$.
+As an illustration, $n_V = 1$ (the axial channel stays at the
+cutoff; Section~\ref{sec:verify}) and
+$L_V = 4$ give $m_V \simeq 9\,\Mpl$ and
+$\Lambda = e^{L_V/2} m_V \simeq 66\,\Mpl$: the lattice scale sits
+roughly an order of magnitude above the Planck scale (lattice
+spacing below the Planck length by the same factor), and the
+hierarchy is mild.
+Nothing in the framework required $a = \ell_{\mathrm{Pl}}$ exactly;
+in this scenario $\Mpl$ is an output, loop-suppressed relative to
+the microscopic scales.
+
+\subsection{Naturalness cost}
+
+Honesty requires stating the price.
+The window~\eqref{eq:window} needs \emph{two} near-criticalities:
+the scalar-channel coupling near $G_c$ (for $m_f \ll \Lambda$,
+already assumed by the framework) and the vector-channel coupling
+near its own critical value (for $m_V \ll \Lambda$).
+The second tuning can now be priced.  With the measured dial,
+Eq.~\eqref{eq:massdial}, the illustrative scenario of
+Section~\ref{sec:budget} ($m_V = e^{-2}\Lambda$ with
+$a\Lambda = \pi$, i.e.\ $m_V a = 0.43$) requires $G_V = 3.40$,
+against the volume-converged criticality
+$G_c^V(m_f a{=}0.05) = 1/0.2836 = 3.53$: a proximity
+$G_V/G_c^V \simeq 0.96$, i.e.\ a few-percent tuning.
+There is also an upper wall: the companion paper's channel
+criticality analysis shows that in the light-$m_f$ regime any
+$G_V > G_c^V$ triggers vector condensation and breaks the
+hypercubic-invariant vacuum, so the coupling must sit \emph{below}
+but near criticality---the window is one-sided and narrow.
+If the induced-coupling origin is correct, the magnitude of $G_V$
+carries a $1/N$ suppression; at large $N$ this pushes $m_V$ toward
+the cutoff, where the vector contribution remains positive but its
+logarithm is $\mathcal{O}(1)$ and the
+scheme-independent separation degrades---the same caveat that
+applies to all cutoff-scale masses in the companion paper.
+Whether the microscopic theory \emph{dynamically} prefers the
+window~\eqref{eq:window} is an open gap-equation analysis
+(Section~\ref{sec:verify}).
+
+% ===================================================================
+% ===================================================================
+\section{The model's own vector content: the $\omega$ route}
+\label{sec:omega}
+% ===================================================================
+
+The analysis above asked whether the \emph{attractive} vector
+channel binds a state, and answered no at natural coupling.
+It did not ask what vector content the model's interaction
+\emph{actually contains}.  Fierzing it settles that question, and
+the answer redirects the paper: the surviving vector is not a bound
+state of an attractive channel but the auxiliary field of a
+\emph{repulsive} one.
+
+\subsection{Fierz projection: a repulsive isoscalar channel exists}
+\label{sec:fierz}
+
+Fierzing the $U(3)$ bracket
+$\mathcal{L}_{\rm int} = (G/2N)\sum_{A=0}^{8}
+[(\bar\psi\lambda^A\psi)^2 + (\bar\psi i\gamma_5\lambda^A\psi)^2]$
+onto the flavor-singlet vector operator, with the Fierz table
+re-derived from $16$-dimensional Dirac completeness (residual
+$0$; flavor completeness $4\times10^{-16}$; full
+$16\times 9$ reconstruction residual $9\times10^{-16}$), gives
+\beq
+G_\omega \;=\; -\,\frac{G}{N}\;<\;0
+\qquad\text{for the standard attractive NJL sign } G>0,
+\label{eq:Gomega}
+\eeq
+i.e.\ the flavor-singlet vector channel of this model is
+\emph{repulsive}, of Walecka type.  The octet projections vanish
+($\max|f_{1..8}| \sim 10^{-16}$).
+
+\paragraph{Correction to an earlier entry.}
+A previous Fierz computation in this programme reported that the
+minimal chiral pair generates \emph{identically zero} vector and
+axial couplings, and the companion working note drew from this the
+inference that cross-channel ratios are not Fierz-inherited and
+must instead be supplied by a single-coupling economy postulate.
+That entry is withdrawn.  The zero is an artifact of Fierzing
+$(\bar\psi\psi)^2 + (\bar\psi\gamma_5\psi)^2$, which is
+\emph{not} the chirally invariant operator: the hermitian
+pseudoscalar bilinear is $\bar\psi i\gamma_5\psi$, so the chiral
+pair is
+$(\bar\psi\psi)^2 + (\bar\psi i\gamma_5\psi)^2
+ = (\bar\psi\psi)^2 - (\bar\psi\gamma_5\psi)^2$,
+and the $(i)^2 = -1$ turns the cancellation into an addition.
+With the standard Fierz table the scalar and pseudoscalar squares
+contribute $\mp 1/4$ each to the vector channel, so the
+non-invariant combination gives $0$ while the chirally invariant
+one gives $|c_V| = 1/2$; the same holds for the axial channel.
+The vector and axial couplings of this model are therefore
+Fierz-inherited after all, and Eq.~\eqref{eq:Gomega} is their
+flavor-singlet value.  The consequences of this correction for the
+companion papers' economy postulate are recorded there.
+
+\subsection{The attractive route supplies no repulsive kernel}
+
+Two gates close the attractive channel independently of the
+pole analysis of Section~\ref{sec:budget}.
+The ordinary isoscalar vector polarization is kinetically healthy
+(gate O1): the transverse $O(q^2)$ coefficient is positive and
+cutoff-stable, $Z_V = +0.0296$ and $+0.0404$ at $\Lambda = 2$ and
+$4$ (growing logarithmically), so the induced kinetics are
+non-ghost.
+But the resummed static kernel of an attractive subcritical
+channel cannot change sign (gate O2): with
+$V_{\rm eff}(q) = G_V/(1 - G_V\Pi_V(q))$, $G_V > 0$ and
+$\Pi_V \geq 0$, subcriticality means $1 - G_V\Pi_V > 0$, so
+$V_{\rm eff}$ retains $\mathrm{sign}(G_V) > 0$ and moreover
+$V_{\rm eff} \geq G_V$: \emph{resummation enhances the attraction,
+it never flips it}.  A $q$-scan at $0.5\,G_{\rm crit}$ and
+$0.9\,G_{\rm crit}$ confirms $V_{\rm eff}(q) > 0$ throughout.
+Whatever the attractive channel is for, it is not a source of
+repulsion, and no resummation rescues it.
+
+\subsection{Dynamization: the $\omega$ is a healthy massive vector}
+\label{sec:omega-dyn}
+
+Hubbard--Stratonovich applied to the \emph{repulsive} branch of
+Eq.~\eqref{eq:Gomega}---kernel $+\omega^2/2g_0$ with
+$g_0 = G/N > 0$, the saddle reproducing $-(g_0/2)J^2$
+exactly---gives an auxiliary isoscalar vector which the fermion
+loop dynamizes.  With $N_{\rm mult} = N_c\,\mathrm{Tr}_f[Q_V^2] = 6$,
+constituent mass $m = 0.30$ and $\Lambda = 4$:
+\beq
+Z_\omega = +0.2624 ,\qquad
+M_\omega^2 = \frac{1/g_0}{Z_\omega} = +0.1905 ,\qquad
+g_{\omega B} = \frac{c_{\rm GW}}{\sqrt{Z_\omega}} = +1.950 ,\qquad
+D_{00}(0,q) > 0 \;\;\forall q .
+\label{eq:omega-gates}
+\eeq
+The polarization is transverse by construction ($\Pi_L = 0$
+analytically; numerically the sharp-cutoff contact artifact
+subtracts to leave $\Pi^{00} = c_2 q^2$ with fit residual
+$10^{-7}$), so the Ward identity forbids a loop-generated mass
+term and $M_\omega^2$ is purely the algebraic HS mass divided by
+the induced normalization---positive, hence non-tachyonic, for
+\emph{any} $g_0 > 0$.
+The coupling to baryon number is fixed by the
+Goldstone--Wilczek current with $c_{\rm GW} = 1$ (reproduced in
+the present convention at two cutoffs, $0.9975$ and $0.9988$), so
+$g_{\omega B} \neq 0$ is anomaly-protected.
+The static kernel $D_{00} = g_0/(1 + g_0\Pi_V)$ has a positive
+definite denominator---the exact mirror of the failed O2
+gate---so like baryon densities repel, monotonically screened,
+with no pole; and $E_\omega[B_R] > 0$ for every profile tested,
+reducing to the Walecka contact form
+$(g_{\omega B}^2/2M_\omega^2)\!\int\! B_0^2$ in the
+heavy-vector limit (deviation falling from $75\%$ to $6.5\%$ as
+$R m_\omega$ runs from $0.83$ to $8.3$).
+The four statements in Eq.~\eqref{eq:omega-gates} are
+\emph{coupling-independent}: they hold for any $g_0 > 0$.
+The one coupling-dependent statement is the pole placement:
+$D_T^{-1}(-m_\omega^2) = 0$ gives $m_\omega^2 = +0.1737$ with
+residue $Z_{\rm pole} = +3.11 > 0$, below the $4m^2 = 0.36$
+threshold---a narrow, stable state---but only for
+$g_0 > g_{0,\rm thr} = 1/(4m^2 Z_\omega) = 10.58$; the value
+$g_0 = 20$ used above is representative, not derived.
+
+\subsection{What this does and does not establish}
+
+The $\omega$ is a Proca-type massive vector, so the universal
+coefficient of Section~\ref{sec:universal} applies to it
+unchanged: it carries $\betaV = -3\betaB$ and contributes
+\emph{positively} to $\Mpl^2$.  The framework therefore does
+possess, without tuning, a healthy massive vector species of
+exactly the type this paper's budget requires---which is more than
+the attractive-channel analysis was able to deliver.
+
+Three things prevent this from being read as a solution, and they
+are stated so that they can fail.
+First, the below-threshold placement of the $\omega$ pole is
+coupling-dependent, and whether the model's actual
+$g_0 = G/N$ exceeds $g_{0,\rm thr}$ has not been shown; at the
+representative coupling $m_\omega = 0.42$ sits at $1.4\,m_f$
+rather than in the hierarchy $m_f \ll m_V \ll \Lambda$ that the
+budget formula of Section~\ref{sec:budget} assumes, so the
+insertion is not a matter of substitution.
+Second, the budget arithmetic itself---$n_V$, $L_V$, and the
+resulting $\Mpl^2$ with $m_V = m_\omega$---has not been computed.
+Whether the $\omega$ sector fixes Newton's constant is accordingly
+a \emph{proposal}, not a result, and is registered as such.
+Third, this paper does not claim that the $\omega$ stabilizes any
+continuum object.  The repulsive kernel it supplies is an
+\emph{input} to a separate topological-stability gate, owned by
+the companion working note, whose kill criterion is the placement
+of the soliton radius inside the continuum window
+($R_\star \gg a$ with $E''(R_\star) > 0$); the lattice $f$ and the
+screening mass $m_\omega$ that gate needs are external inputs not
+fixed by the one-loop computation reported here.
+All numbers in this section regenerate from the public repository
+\url{https://github.com/zetacheng/3-vector-sector}; at the time of
+writing they are recorded there as \texttt{SUPPORTED}, pending
+independent review.
+
+\section{Status of the dark-energy interpretation}
+\label{sec:de}
+% ===================================================================
+
+Earlier versions of this manuscript (v2.x) built a dark-energy
+mechanism on the metastability of an imaginary condensate vacuum
+($\theta = \pi/2$), stabilized by $\gamma_5$-pseudo-Hermiticity,
+lattice gradient barriers, and a Krein-space construction, with the
+cosmological constant identified as the energy difference
+$\Delta V$ between the two vacua.
+That foundation has been retired in the framework revision of the
+companion paper \cite{Cheng:2026grav}, on two independent grounds.
+First, the substrate fermion couples to the complex condensate
+through a \emph{chiral} mass $g\rho\,e^{i\gamma_5\theta}$, whose
+Dirac determinant depends only on $|\Phi|^2 = \rho^2$; the one-loop
+angular direction is therefore exactly flat, and every value of
+$\theta$---including $\theta = \pi/2$, the Hermitian pseudoscalar
+configuration $g\rho\,i\gamma_5$---is Hermitian.  The purely
+imaginary, non-Hermitian mass $i g\rho$ that defined the old vacuum
+is not a point of the chiral condensate manifold at all, so the
+``$\theta = \pi/2$ maximum'' of the earlier $\cos 2\theta$ landscape
+was an artifact of a non-chiral parametrization of the determinant.
+Second, any non-Hermitian construction fails on its own terms: the
+dispersion relation at such a configuration has imaginary energies
+for $|p| < m_I$, so the relevant $\mathcal{PT}$ symmetry is broken
+in the infrared and the reality theorems do not apply.
+The vacuum of the revised framework is the real condensate
+($\theta = 0$), selected among the flat directions by the
+subleading chiral-symmetry-breaking potential; the light
+dark-matter mode is the angular pseudo-Goldstone, and $\Delta V$ is
+no longer available as a cosmological constant.
+
+What survives of the old vector-channel section is precisely what
+this paper develops: the HS Lagrangian~\eqref{eq:HSV} and the
+composite vector itself---now assigned a different and, we argue,
+more consequential role in the gravitational sector.
+A dark-energy account within the revised framework (the induced
+cosmological constant remains the hardest open problem of the
+programme, acknowledged as such in the companion paper) is deferred;
+the FRW evolution of a vector condensate and its CPL phenomenology,
+developed in v2.x, may be revisited in that context once the
+gravitational role of the channel is settled.
+
+% ===================================================================
+\section{Verification programme and limitations}
+\label{sec:verify}
+% ===================================================================
+
+\begin{enumerate}
+\item \textbf{Lattice ratio test (decisive).}
+  Implement the lattice Proca loop with the metric-coupling
+  machinery of the companion paper (exact geometric coefficients,
+  numerical $h$-derivatives, constant-$h$ validation), scan the
+  mass, and extract the universal coefficient.
+  The falsifiable target is
+  \beq
+  \frac{\betaV}{\betaB} \;=\; -\,3.00 .
+  \label{eq:target}
+  \eeq
+  \emph{Status: partially completed.}
+  The machinery is built and validated (flat eigenvalue structure
+  exact, constant-$h$ check at $10^{-8}$); the sign reversal is
+  confirmed decisively, and a homogeneous light-mass window gives
+  $-3.2(5)$, consistent with the target.
+  The remaining task is precision: the exactly flat longitudinal
+  band (eigenvalue $m^2$, no kinetic term at finite spacing)
+  produces $1/m^2$-enhanced $m^4\ln m^2$ artifacts that are
+  degenerate with the signal over heavy-mass windows.
+  Completion requires lighter masses on larger lattices or a
+  Stueckelberg-decomposed discretization in which the compensating
+  scalar is an explicit lattice field.
+\item \textbf{Vector-channel gap analysis
+  (\emph{completed at leading order}).}
+  Lattice computation of the site-current channel bubbles (Wilson
+  fermions) gives, at volume-converged precision,
+  $\Pi_V(0) = 0.2836,\ 0.2639,\ 0.2279$ at
+  $m_f a = 0.05, 0.2, 0.5$ (the earlier $n=32$ value $0.297$ at
+  $m_f a = 0.05$ carries a $\sim 4\%$ finite-volume shift): the
+  vector channel possesses a genuine criticality,
+  $G_c^V(m_f) = 1/\Pi_V(0; m_f) \simeq 3.5$--$4.4$,
+  so $m_V \ll \Lambda$ is attainable by tuning $G_V$ just below
+  threshold---one additional near-criticality, priced in
+  Section~\ref{sec:budget}.
+  (The site current is not the exactly conserved lattice current,
+  so no Ward identity forces $\Pi_V(0)$ to vanish; the
+  Hubbard--Stratonovich field couples to the site current, making
+  this the physical bubble for the composite mass.)
+  Three further results sharpen the scenario.
+  The condensate \emph{raises} the vector condensation threshold
+  ($G_c^V$ grows with $m_f$), protecting the Lorentz-invariant
+  vacuum in the light-$m_V$ window.
+  The \emph{axial} channel bubble is negative,
+  $\Pi_A(0) \simeq -0.19$, and its induced kinetic term is
+  healthy ($Z_A = +0.044$ at $m_f a = 0.05$), which upgrades
+  ``$m_A \sim \Lambda$'' to a quantitative floor: even at infinite
+  coupling, $m_A^2 \geq |\Pi_A(0)|/Z_A$, i.e.\
+  $m_A a \geq 2.1$ ($m_f a = 0.05$) and $\geq 3.2$
+  ($m_f a = 0.2$); the axial composite can never be tuned light,
+  its logarithm is negligible, and the effective multiplicity in
+  the budget is $n_V = 1$.
+  \emph{(v3.8 overlap-frame retirement: this argument is
+  Wilson-specific.  With chirally improved vertices the vector and
+  axial bubbles are exactly degenerate at $m_f \to 0$, so
+  ``the axial is permanently heavy'' is no longer available;
+  $n_V = 1$ must instead be carried as an explicit model
+  assumption---only one Proca sector postulated near-critical.)}
+  Finally, the Fierz item carried by earlier versions is now
+  \emph{closed, with the opposite of the anticipated outcome}: the
+  machine-verified Fierz decomposition of the minimal chiral
+  scalar--pseudoscalar interaction yields identically zero vector
+  coupling (the scalar and pseudoscalar exchange weights,
+  $\pm 1/4$, cancel exactly), not the band
+  $G_V/G_S \approx 0.5$--$0.6$ anticipated in v3.1.
+  The splitting-induced route of Section~\ref{sec:channel} has
+  been evaluated: the $\sigma$--$\pi$ mass splitting does leave a
+  net vector-channel attraction of derived positive sign, but its
+  matched magnitude undershoots the vector criticality by a factor
+  $\sim 6$ ($R \simeq 0.09$--$0.17$ for $N=1$; smaller for larger
+  $N$), robustly across kernel-averaging schemes, with the
+  physical suppression traceable to the $1/4$ Fierz weight and the
+  four-dimensional phase-space regulation of the pion pole.
+  A strong-coupling enhancement of the required size cannot be
+  excluded but has no computed mechanism.
+  The light-vector window therefore presently rests on a
+  postulated non-minimal operator with a few-percent tuning
+  (Section~\ref{sec:budget}); absent that postulate, the generic
+  expectation is $m_V \sim \Lambda$, where the vector
+  contribution to the budget remains positive but the
+  scheme-independent logarithmic separation degrades to an
+  $\mathcal{O}(1)$ statement.
+\item \textbf{Composite curvature couplings.}
+  The minimal Proca weight $-3$ assumes Eq.~\eqref{eq:Proca}; the
+  induced effective action of the \emph{composite} vector may
+  contain additional curvature couplings ($R_{\mu\nu}A^\mu A^\nu$,
+  $R\,A^2$), the spin-1 analogue of the scalar's $\xi$.
+  These are calculable from the fermion loop by the chain-rule
+  methods of the companion paper and must be computed before the
+  budget~\eqref{eq:budget} is final.
+\item \textbf{Ward structure on the lattice.}
+  Current conservation protects the transversality of the induced
+  vector kinetic term in the continuum; the lattice realization
+  (exact point-split current versus naive current) should be
+  verified explicitly, as the contact term and the Ward identity
+  together define what ``Proca'' means at finite spacing.
+\item \textbf{Scheme boundaries.}
+  All statements here concern the mass-logarithmic,
+  scheme-independent level.
+  The $\Lambda^2$-level normalization remains a counterterm
+  convention, per the degeneracy theorem of the companion paper;
+  nothing in this paper reopens that question.
+\end{enumerate}
+
+% ===================================================================
+\section{Conclusion}
+% ===================================================================
+
+The vector channel changes the arithmetic of induced gravity in
+this framework.
+Where every minimally coupled scalar and fermion pushes the
+scheme-independent part of $\Mpl^2$ negative, the Proca-type
+composite vector---massive by virtue of the Hubbard--Stratonovich
+contact term---pushes it positive, with three times the weight of a
+scalar; the sign reversal is confirmed on the lattice
+($\betaV/\betaB = -3.2(5)$ against the analytic $-3$).
+What the completed pole-level analysis withholds is the existence
+of the state itself: at the natural invariant-universal coupling
+the subcritical vector channel supports no below-threshold bound
+state, and a genuine light composite vector requires sub-percent
+proximity to $G_c^V$ (measured binding window $< 0.5\%$) or
+Bethe--Salpeter-level dynamics not yet computed.
+The paper's mature claim is accordingly conditional: it identifies
+the required positive vector contribution and isolates the missing
+dynamical gate.
+If that gate is passed---by a computed near-critical mechanism or
+by interacting-level binding---the framework acquires what it has
+so far lacked, a derivation of a positive Newton constant with the
+Planck mass set by the vector composite scale; absent it, the
+minimal budget remains negative and the gravitational sector
+reverts to $\Mpl^2$ as a defining input.
+Section~\ref{sec:omega} changes where that gate sits.
+The attractive channel is now closed twice over---no bound state at
+natural coupling, and no repulsive static kernel at any $q$, since
+subcritical resummation enhances attraction rather than flipping
+it---but the model's own Fierz content was never attractive in the
+flavor-singlet vector channel to begin with: it is repulsive,
+$G_\omega = -G/N$, and its Hubbard--Stratonovich auxiliary
+dynamizes into a healthy massive Proca-type vector without tuning
+($Z_\omega > 0$, $M_\omega^2 > 0$, $g_{\omega B} \neq 0$,
+$D_{00} > 0$, all coupling-independent).
+The species this paper needed exists.  What is not established is
+that it is in the right place: the below-threshold pole requires
+$g_0 > 10.6$ and the model's $g_0 = G/N$ has not been evaluated
+against that bound, the budget insertion has not been computed, and
+at the representative coupling the $\omega$ mass sits at
+$1.4\,m_f$ rather than in the assumed hierarchy.
+The question remains sharp and falsifiable; what has changed since
+the first version of this paper is that the naturalness of the
+answer, not its sign structure, is the open item---and what has
+changed since v3.10 is that the open item is now a computation on a
+state that exists, rather than a search for one that does not.
+
+\section*{Acknowledgments}
+The author thanks Claude (Anthropic) for assistance with the
+heat-kernel analysis, the literature survey, and manuscript
+preparation.
+The mathematical derivations in this paper were developed with
+substantial AI assistance; the author has independently verified
+the chain of reasoning at the level described in the companion
+paper's verification notes, and the lattice verification programme
+of Section~\ref{sec:verify} is designed to subject every central
+claim to numerical falsification.
+
+% ===================================================================
+\begin{thebibliography}{9}
+\bibitem{Cheng:2026grav}
+Z.~Cheng,
+\emph{Emergent gravity from a lattice fermion condensate:
+light-cone universality, counterterm degeneracies, and universal
+mass-logarithmic coefficients},
+companion paper (2026), in preparation.
+% NOTE: version numbers removed from bib entries to prevent drift;
+% current companion versions are tracked in the header comment.
+
+\bibitem{Cheng:2025sparc}
+Z.~Cheng,
+\emph{Yukawa-kernel dark matter halos against SPARC rotation
+curves}, in preparation (2026).
+
+\bibitem{Sakharov:1967pk}
+A.~D.~Sakharov,
+\emph{Vacuum quantum fluctuations in curved space and the theory of
+gravitation},
+Sov.\ Phys.\ Dokl.\ \textbf{12} (1968) 1040.
+
+\bibitem{Visser:2002ew}
+M.~Visser,
+\emph{Sakharov's induced gravity: a modern perspective},
+Mod.\ Phys.\ Lett.\ A \textbf{17} (2002) 977
+[arXiv:gr-qc/0204062].
+
+\bibitem{Solodukhin:2015hma}
+S.~N.~Solodukhin,
+\emph{Newton constant, contact terms and entropy},
+Phys.\ Rev.\ D \textbf{91} (2015) 084028
+[arXiv:1502.03758].
+
+\bibitem{Gorbar:2003yt}
+E.~V.~Gorbar and I.~L.~Shapiro,
+\emph{Renormalization group and decoupling in curved space II:
+the standard model and beyond},
+JHEP \textbf{0306} (2003) 004
+[arXiv:hep-ph/0303124].
+
+\bibitem{Broda:2008ha}
+B.~Broda and M.~Szanecki,
+\emph{Induced gravity and gauge interactions revisited},
+Phys.\ Lett.\ B \textbf{674} (2009) 64
+[arXiv:0809.4203].
+
+\bibitem{Frob:2023jxa}
+M.~B.~Fr\"ob,
+\emph{Heat kernel coefficients for massive gravity},
+arXiv:2312.10816.
+
+\bibitem{NJL}
+Y.~Nambu and G.~Jona-Lasinio,
+\emph{Dynamical model of elementary particles based on an analogy
+with superconductivity. I},
+Phys.\ Rev.\ \textbf{122} (1961) 345.
+\end{thebibliography}
+
+\end{document}

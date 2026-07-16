@@ -2,7 +2,7 @@
 
 ## Current task
 
-Infrastructure initialization.
+Reviewer re-verification of `fix/audit-p3-2026-07-16`.
 
 ## Scientific question
 
