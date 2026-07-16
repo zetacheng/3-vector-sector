@@ -7,7 +7,10 @@ name = "vector-sector-research"
 version = "0.0.0"
 description = "Research infrastructure for Paper 3: Vector Sector and Emergent Interactions"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "numpy>=1.26",
+    "sympy>=1.12",
+]
 
 [project.optional-dependencies]
 dev = [
