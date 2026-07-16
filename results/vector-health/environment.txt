@@ -1,0 +1,1 @@
+Migrated historical artifact; original Monte Carlo operating point is recorded in the source output.
