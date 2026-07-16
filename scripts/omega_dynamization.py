@@ -15,12 +15,12 @@ import os, sys, csv
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # ---- Anchor B: assert the c6 Walecka sign pipeline before any static-energy sign
-from scripts.c6_gate import walecka_regression as _wal
+from .c6_gate import walecka_regression as _wal
 assert _wal()['repulsion'], "Anchor B (Walecka) FAILED — sign pipeline untrusted"
 
 # ---- reuse the O1 isoscalar vacuum-polarization machinery (QMC Euclidean loop)
-from scripts.omega_gates import ZV, Pi00, make_ball
-from scripts.c_gw_loop import c_gw
+from .omega_gates import ZV, Pi00, make_ball
+from .c_gw_loop import c_gw
 
 # ======================================================================
 # Step 1 — Hubbard-Stratonovich regression (symbolic Gaussian completion)

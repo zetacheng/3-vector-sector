@@ -17,7 +17,7 @@ Euclidean gammas from fierz_verify: directions 0..3 -> g[1..4]; S(q)=(-i q.g+m)/
 """
 import numpy as np
 from itertools import permutations
-from scripts.fierz_verify import g, g5
+from .fierz_verify import g, g5
 
 GM = [g[1], g[2], g[3], g[4]]
 G5 = g5.astype(complex)
