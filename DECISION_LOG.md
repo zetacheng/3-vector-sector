@@ -31,3 +31,33 @@ None; administrative infrastructure decision.
 ### Related branch and files
 
 `main`; repository governance files.
+
+## 2026-07-15 — Migrate Paper 3 vector authority from kappa-c2a
+
+### Decision
+
+Migrate scoped Fierz, C6, vector-health, and omega records to Paper 3; keep the mixed legacy repository archive-only.
+
+### Reason
+
+The ownership inventory identifies exact Paper 3 gate commits while preserving Paper 5 C2a/topological authority and Paper 1 SPARC ownership.
+
+### Evidence
+
+`migration/PAPER3_LEGACY_INVENTORY.md`.
+
+### Consequences
+
+The original positive-`G_V` stabilization route is recorded failed; the distinct omega route remains supported pending review.
+
+### Supersedes
+
+None.
+
+### Related gate
+
+P3-FIERZ-01, P3-C6-01, P3-VEC-O1/O2/O3, P3-OMEGA-01.
+
+### Related branch and files
+
+`sync/legacy-vector-sector-migration`; migrated derivations, scripts, tests, and results.

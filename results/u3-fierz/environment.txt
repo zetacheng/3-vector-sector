@@ -1,0 +1,1 @@
+Migrated historical artifact; local reproduction uses Python 3.12, NumPy, and SymPy.

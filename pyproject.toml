@@ -7,7 +7,10 @@ name = "vector-sector-research"
 version = "0.0.0"
 description = "Research infrastructure for Paper 3: Vector Sector and Emergent Interactions"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "numpy>=1.26",
+    "sympy>=1.12",
+]
 
 [project.optional-dependencies]
 dev = [
@@ -27,3 +30,6 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["ALL"]
