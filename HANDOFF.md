@@ -2,7 +2,17 @@
 
 ## Current task
 
-Infrastructure initialization.
+Vector-sector gates closed and accepted. Reviewer re-verification of
+`fix/audit-p3-2026-07-16` is complete and PI-approved; `P3-C-001`, `P3-C-002`,
+`P3-C-004`, and `P3-C-005` are `VERIFIED`.
+
+## Next scientific items
+
+- (a) Induced-gravity budget insertion of the omega — owned by the companion
+  emergent-gravity paper.
+- (b) `P5-OMEGA-01` topological stabilization — owned by the companion working
+  note.
+- (c) Whether the model's own `g0 = G/N` exceeds `g0_thr = 10.58`.
 
 ## Scientific question
 

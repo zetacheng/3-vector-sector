@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,3 +70,17 @@ def test_required_files_exist() -> None:
 def test_required_directories_exist() -> None:
     missing = [path for path in REQUIRED_DIRECTORIES if not (ROOT / path).is_dir()]
     assert not missing, f"Missing required directories: {missing}"
+
+
+def test_claimed_gates_are_registered() -> None:
+    claims = (ROOT / "CLAIMS.md").read_text(encoding="utf-8")
+    gates = (ROOT / "GATES.md").read_text(encoding="utf-8")
+    cited = set()
+    for row in claims.splitlines():
+        if not row.startswith("| P3-"):
+            continue
+        cited.update(
+            item.strip() for item in row.split("|")[5].split(",") if item.strip() != "None"
+        )
+    headings = set(re.findall(r"^## (P3-[A-Z0-9-]+)", gates, flags=re.MULTILINE))
+    assert cited <= headings, f"Dangling gate references: {sorted(cited - headings)}"

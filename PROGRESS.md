@@ -6,15 +6,20 @@ Paper 3 — Vector Sector and Emergent Interactions (`3-vector-sector`).
 
 ## Current version
 
-Unknown until imported.
+v3.11
 
 ## Current scientific status
 
-Historical vector-sector record migrated; independent destination review pending.
+Vector-sector gates closed; independent destination review accepted and PI-approved.
 
 ## Verified results
 
-- Reproducibly supported, pending independent destination review: U(3) Fierz `G_omega=-G/N`; healthy ordinary vector polarization; dynamical omega health gates; positive static omega repulsion.
+- `P3-C-001` — U(3) vector-singlet Fierz projection gives `G_omega=-G/N` (`VERIFIED`, gate `P3-FIERZ-01`).
+- `P3-C-002` — ordinary isoscalar vector polarization is healthy (`VERIFIED`, gate `P3-VEC-O1`).
+- `P3-C-004` — `C6=-G_V/2` when `c_GW=1` (`VERIFIED`, gate `P3-C6-01`).
+- `P3-C-005` — a distinct dynamical omega exists and its static interaction is repulsive (`VERIFIED`, gates `P3-VEC-O3`, `P3-OMEGA-01`).
+
+Promoted 2026-07-16 on independent reproduction, mutation-tested anchors, portable archive verification, and an immutable `raw/`; see `reviews/claude/2026-07-16-vector-sector.md`. `P3-C-006` remains an `SUPPORTED` input claim and `P3-C-007` a `PROPOSED` proposal.
 
 ## Failed or retired routes
 
@@ -22,7 +27,7 @@ Historical vector-sector record migrated; independent destination review pending
 
 ## Active work
 
-Independent destination review of migrated vector-sector gates.
+Vector-sector gates closed and accepted; no gate is currently running.
 
 ## Blocked items
 
@@ -30,8 +35,8 @@ Quantitative operating point, Newton-coupling relation, and cross-paper interfac
 
 ## Next administrative action
 
-Import the latest paper source and approved progress record.
+Hand the accepted vector-sector record to the companion papers per `HANDOFF.md`.
 
 ## Last updated
 
-2026-07-15
+2026-07-16

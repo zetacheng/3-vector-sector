@@ -17,7 +17,7 @@ Plus: full 16-basis x 9-flavor reconstruction residual < 1e-12; action assembly.
 import numpy as np
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from scripts.fierz_verify import g, g5   # Euclidean hermitian chiral gammas, g5=g1 g2 g3 g4
+from .fierz_verify import g, g5   # Euclidean hermitian chiral gammas, g5=g1 g2 g3 g4
 
 np.set_printoptions(precision=6, suppress=True, linewidth=140)
 I4 = np.eye(4, dtype=complex)

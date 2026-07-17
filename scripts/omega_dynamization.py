@@ -10,17 +10,21 @@ Conventions locked in derivation/omega_dynamization.md. Anchors reused:
   B  Walecka regression        (scripts.c6_gate.walecka_regression, asserted)
   C  Fierz coefficient         (G_omega=-G/N, accepted gate)
 """
+import argparse
+import csv
+import os
+import sys
+
 import numpy as np
-import os, sys, csv
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # ---- Anchor B: assert the c6 Walecka sign pipeline before any static-energy sign
-from scripts.c6_gate import walecka_regression as _wal
+from .c6_gate import walecka_regression as _wal
 assert _wal()['repulsion'], "Anchor B (Walecka) FAILED — sign pipeline untrusted"
 
 # ---- reuse the O1 isoscalar vacuum-polarization machinery (QMC Euclidean loop)
-from scripts.omega_gates import ZV, Pi00, make_ball
-from scripts.c_gw_loop import c_gw
+from .omega_gates import ZV, Pi00, make_ball
+from .c_gw_loop import c_gw
 
 # ======================================================================
 # Step 1 — Hubbard-Stratonovich regression (symbolic Gaussian completion)
@@ -151,7 +155,7 @@ def static_energy(m, Lam, Nmult, g0, cGW, R, nq=1200, nr=4000):
     return dict(norm=norm, E_full=E_full, E_loc=E_loc, E_local_x=E_local_x, R=R)
 
 # ======================================================================
-def main():
+def main(outdir=None):
     m, Nc, Nf = 0.30, 3, 2
     Nmult = Nc*Nf                                  # N_c Tr_f[Q_V^2], unit isoscalar
     g0_rep = 20.0                                  # representative repulsive coupling
@@ -260,23 +264,30 @@ def main():
     print("#"*72)
 
     # ---- CSV outputs ----
-    outdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results')
-    with open(os.path.join(outdir, 'omega_dyn_Zomega.csv'), 'w', newline='') as f:
+    if outdir is None:
+        outdir = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            'results', 'omega-dynamization', 'regen',
+        )
+    os.makedirs(outdir, exist_ok=True)
+    with open(os.path.join(outdir, 'omega_dyn_Zomega.csv'), 'w', newline='\n') as f:
         wtr = csv.writer(f); wtr.writerow(['Lambda','Z_analytic','Z_quad','Z_qmc','c0_artifact','Z_anmag'])
         for L in (2.0,4.0):
             z=Zrows[L]; wtr.writerow([L,z['analytic'],z['quad'],z['qmc'],z['c0_artifact'],z['anmag']])
-    with open(os.path.join(outdir, 'omega_dyn_D00.csv'), 'w', newline='') as f:
+    with open(os.path.join(outdir, 'omega_dyn_D00.csv'), 'w', newline='\n') as f:
         wtr = csv.writer(f); wtr.writerow(['q','Pi_V','1+g0PiV','D00'])
         for q,p,d,v in sk: wtr.writerow([q,p,d,v])
-    with open(os.path.join(outdir, 'omega_dyn_energy.csv'), 'w', newline='') as f:
+    with open(os.path.join(outdir, 'omega_dyn_energy.csv'), 'w', newline='\n') as f:
         wtr = csv.writer(f); wtr.writerow(['R','norm','E_full','E_loc','E_local_x'])
         for R in Rlist:
             se=Erows[R]; wtr.writerow([R,se['norm'],se['E_full'],se['E_loc'],se['E_local_x']])
-    print("\nCSV: results/omega_dyn_Zomega.csv, omega_dyn_D00.csv, omega_dyn_energy.csv")
+    print(f"\nCSV: {outdir}")
 
     return dict(Z4=Z4, Mw2=mp['Mw2'], mw=mp['mw'], below=mp['below'], Zpole=mp['Zpole'],
                 g_omegaB=gwc['g_omegaB'], cGW=gwc['cGW'], D00_pos=D00ok,
                 E_pos=E_pos, g0_thr=mp['g0_thr'], g0_rep=g0_rep, Nmult=Nmult)
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--outdir")
+    main(parser.parse_args().outdir)
