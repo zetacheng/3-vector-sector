@@ -157,3 +157,100 @@ None.
 ### Related branch and files
 
 `fix/audit-p3-2026-07-16`; `CLAIMS.md`, `reviews/claude/2026-07-16-vector-sector.md`.
+
+## 2026-07-18 — Import Paper 3 v3.12 syncing the failed topological-stability gate
+
+### Decision
+
+Import `paper/paper3_vector_channel_v3_12.tex` (keeping v3.11). The single
+content change updates the topological-stability-gate sentence to reflect that
+the gate has since run and `FAILED` (`P5-OMEGA-01` in `5-topological-sector`):
+the note records the cutoff-scale soliton collapse and the radius- and
+coupling-saturation of the `omega` repulsion, and states explicitly that this
+touches no result of the present paper — it removes only one prospective
+downstream use of the kernel (continuum topological stabilization), never
+claimed here.
+
+### Reason
+
+The gate the v3.11 sentence pointed to has resolved. The paper's tense was
+stale; correcting it keeps the cross-paper reference accurate without
+implying any Paper 3 result is weakened.
+
+### Evidence
+
+`0-programme/reviews/PROG-SYNC-01.md`; `5-topological-sector` gate
+`P5-OMEGA-01` (`FAILED`); `paper/paper3_vector_channel_v3_12.tex`.
+
+### Consequences
+
+No Paper 3 claim status changes. `P3-C-001`, `P3-C-002`, `P3-C-004`, and
+`P3-C-005` remain `VERIFIED`; `P3-C-003` remains `FAILED`; `P3-C-006` remains
+`SUPPORTED` and `P3-C-007` remains `PROPOSED`. The edit is documentation only;
+no script, test, result, or number is touched.
+
+### Supersedes
+
+None. Updates the tense of the topological-stability-gate reference introduced
+in v3.11; the omega existence, health, repulsive-kernel, and Proca-type
+`beta_V = -3 beta_B` results are unchanged.
+
+### Related gate
+
+`P3-OMEGA-01`; `P5-OMEGA-01` (companion, `FAILED`).
+
+### Related branch and files
+
+`paper/v3.12`; `paper/paper3_vector_channel_v3_12.tex`, `PROGRESS.md`.
+
+## 2026-07-18 — Paper 3 v3.12 rev. b: clear two stale Fierz-zero statements
+
+### Decision
+
+Install `paper/paper3_vector_channel_v3_12.tex` rev. b, clearing two
+pre-existing stale statements that contradicted the paper's own corrected
+Fierz result `G_omega = -G/N` (`P3-C-001` `VERIFIED`): (1) the live
+"generates *exactly zero* vector-channel coupling" premise and its inference
+that `G_V` is "an independent element of the microscopic theory" — carried in
+the introduction's induced-Newton-budget route and repeated in the closing
+summary Fierz item — is rewritten to point at the correction and state the
+inherited value `G_omega = -G/N`; (2) the `sec:omega` provenance line
+"recorded there as `SUPPORTED`, pending independent review" is restated to
+match the ledger — existence/health/repulsive-kernel results `VERIFIED`, the
+downstream budget insertion still a proposal.
+
+### Reason
+
+Because v3.12 is the current version, leaving these earlier-draft statements
+in place would let the current version hold mutually contradictory Fierz
+conclusions. Neither was introduced by the v3.12 import (`d325345`); both are
+pre-existing. The genuine historical-correction paragraph ("Correction to an
+earlier entry … That entry is withdrawn …") and the v3.12 `P5-OMEGA-01`
+synchronization note are correct and were left untouched.
+
+### Evidence
+
+`paper/paper3_vector_channel_v3_12.tex` rev. b; `CLAIMS.md` (`P3-C-001`
+`VERIFIED`). The change is prose only: all equation environments and
+`\label`s are byte-unchanged, and the historical-correction paragraph is
+byte-unchanged.
+
+### Consequences
+
+Prose only. No claim status changed: `P3-C-001` … `P3-C-007` are unchanged
+(`P3-C-001/002/004/005` `VERIFIED`, `P3-C-003` `FAILED`, `P3-C-006`
+`SUPPORTED`, `P3-C-007` `PROPOSED`). No script, test, result, equation, or
+number is touched.
+
+### Supersedes
+
+None. Corrects the tense/consistency of two stale statements within v3.12;
+supersedes neither a decision nor a claim.
+
+### Related gate
+
+`P3-FIERZ-01` (`G_omega = -G/N`).
+
+### Related branch and files
+
+`paper/v3.12`; `paper/paper3_vector_channel_v3_12.tex`.

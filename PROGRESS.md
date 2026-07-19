@@ -6,7 +6,7 @@ Paper 3 — Vector Sector and Emergent Interactions (`3-vector-sector`).
 
 ## Current version
 
-v3.11
+v3.12
 
 ## Current scientific status
 
@@ -39,4 +39,4 @@ Hand the accepted vector-sector record to the companion papers per `HANDOFF.md`.
 
 ## Last updated
 
-2026-07-16
+2026-07-18
