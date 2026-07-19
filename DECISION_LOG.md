@@ -157,3 +157,48 @@ None.
 ### Related branch and files
 
 `fix/audit-p3-2026-07-16`; `CLAIMS.md`, `reviews/claude/2026-07-16-vector-sector.md`.
+
+## 2026-07-18 — Import Paper 3 v3.12 syncing the failed topological-stability gate
+
+### Decision
+
+Import `paper/paper3_vector_channel_v3_12.tex` (keeping v3.11). The single
+content change updates the topological-stability-gate sentence to reflect that
+the gate has since run and `FAILED` (`P5-OMEGA-01` in `5-topological-sector`):
+the note records the cutoff-scale soliton collapse and the radius- and
+coupling-saturation of the `omega` repulsion, and states explicitly that this
+touches no result of the present paper — it removes only one prospective
+downstream use of the kernel (continuum topological stabilization), never
+claimed here.
+
+### Reason
+
+The gate the v3.11 sentence pointed to has resolved. The paper's tense was
+stale; correcting it keeps the cross-paper reference accurate without
+implying any Paper 3 result is weakened.
+
+### Evidence
+
+`0-programme/reviews/PROG-SYNC-01.md`; `5-topological-sector` gate
+`P5-OMEGA-01` (`FAILED`); `paper/paper3_vector_channel_v3_12.tex`.
+
+### Consequences
+
+No Paper 3 claim status changes. `P3-C-001`, `P3-C-002`, `P3-C-004`, and
+`P3-C-005` remain `VERIFIED`; `P3-C-003` remains `FAILED`; `P3-C-006` remains
+`SUPPORTED` and `P3-C-007` remains `PROPOSED`. The edit is documentation only;
+no script, test, result, or number is touched.
+
+### Supersedes
+
+None. Updates the tense of the topological-stability-gate reference introduced
+in v3.11; the omega existence, health, repulsive-kernel, and Proca-type
+`beta_V = -3 beta_B` results are unchanged.
+
+### Related gate
+
+`P3-OMEGA-01`; `P5-OMEGA-01` (companion, `FAILED`).
+
+### Related branch and files
+
+`paper/v3.12`; `paper/paper3_vector_channel_v3_12.tex`, `PROGRESS.md`.
